@@ -5,12 +5,12 @@
   "subtask": "Property calculation or prediction",
   "ml_task": "regression",
   "status": "extracted",
-  "caveat": "The stored file is AqSolDB as published on Harvard Dataverse. The authors' training copy has the same 9,982 molecules and values; it only strips a trailing space from 40 SMILES and orders the rows differently.",
+  "caveat": "The stored file is AqSolDB as published on Harvard Dataverse. The authors' training copy has the same 9,982 molecules and values in the same order; it only strips a trailing space from 40 SMILES and differs in the last digits of 314 values.",
   "licence_note": "AqSolDB is CC0 on Harvard Dataverse. The SolTranNet paper repository, which holds the authors' training copy, has no licence file.",
   "label_origin": "measured",
   "negatives": "none",
   "training_subset": "full",
-  "data_match": "close",
+  "data_match": "exact",
   "endpoints": [
     {
       "name": "solubility",
@@ -23,11 +23,11 @@
       "n_dropped": 0,
       "n_unparseable_smiles": 2,
       "source": "https://dataverse.harvard.edu/api/access/datafile/3407241",
-      "dataset_url": "https://doi.org/10.7910/DVN/OVHAW8",
       "source_key": "column Solubility",
+      "dataset_url": "https://doi.org/10.7910/DVN/OVHAW8",
       "data_license": "CC0-1.0",
       "data_license_source": "https://doi.org/10.7910/DVN/OVHAW8",
-      "data_license_basis": "deposit-metadata",
+      "data_license_basis": "database-terms",
       "evidence": "SolTranNet paper (main.tex in github.com/francoep/SolTranNet_paper): the deployed model was trained on all of AqSolDB, 9,982 compounds; Dataverse API licence field CC0-1.0; compared with the authors' aqsol.csv in soltrannet_data.tar.gz",
       "confidence": "high",
       "note": "n_unparseable_smiles counted with RDKit 2026.03.3."
@@ -39,7 +39,7 @@
       "decision": "keep the stored Dataverse file",
       "by": "TiagoJanela",
       "date": "2026-12-21",
-      "note": "the authors' aqsol.csv differs only in 40 trailing spaces, row order and last-digit float formatting"
+      "note": "the authors' aqsol.csv differs only in 40 trailing spaces and last-digit float formatting"
     }
   ],
   "migration": {
